@@ -86,54 +86,8 @@
   onScroll();
   if (backToTop) backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  // 4. Lightweight IntersectionObserver Scroll Reveal (0.45s, 12px, once)
+  // 4. Respect Reduced Motion (instant section visibility, zero heavy scroll animations)
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealTargets = Array.from(document.querySelectorAll(".reveal, .exp-card, .proj-card, .bio-card, .info-card"));
-
-  function revealElement(el) {
-    if (!el.classList.contains("reveal-pending")) return;
-    el.classList.add("reveal-animating");
-    requestAnimationFrame(() => el.classList.add("is-visible"));
-    setTimeout(() => {
-      el.classList.remove("reveal-pending", "reveal-animating", "is-visible");
-    }, 480);
-  }
-
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    const foldCutoff = window.innerHeight * 0.94;
-    const belowFold = [];
-    revealTargets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > foldCutoff) {
-        el.classList.add("reveal-pending");
-        belowFold.push(el);
-      }
-    });
-
-    if (belowFold.length) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              revealElement(entry.target);
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-      );
-      belowFold.forEach((el) => io.observe(el));
-
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", () => {
-          belowFold.forEach((el) => {
-            revealElement(el);
-            io.unobserve(el);
-          });
-        });
-      });
-    }
-  }
 
   // 5. Copy Email + Toast
   const copyBtn = document.getElementById("copy-email-btn");
@@ -440,7 +394,7 @@
     clearTimeout(modalCloseTimer);
     modalCloseTimer = setTimeout(() => {
       if (!modal.classList.contains("is-open")) modal.hidden = true;
-    }, 250);
+    }, 200);
   }
 
   document.querySelectorAll("[data-case]").forEach((trigger) => {
