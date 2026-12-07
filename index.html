@@ -12,340 +12,306 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="margin-traces margin-left" aria-hidden="true"></div>
-  <div class="margin-traces margin-right" aria-hidden="true"></div>
-
-  <header class="site-header" id="top">
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-    <div class="container nav-inner">
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="assets/resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume &#8599;</a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle Light/Dark theme">
-          <span id="theme-icon" aria-hidden="true">&#9790;</span>
-          <span id="theme-label">Dark</span>
+  <div class="lab-layout" id="top">
+    <!-- LEFT STICKY SIDEBAR (36% Desktop) -->
+    <aside class="lab-sidebar" aria-label="Profile, metrics, and section navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-head-row">
+          <span class="eyebrow mono">EE &rsquo;29 @ UNIV. OF CINCINNATI</span>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle Light/Dark theme">
+            <span id="theme-icon" aria-hidden="true">&#9790;</span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+        <button type="button" class="nameplate" id="hero-nameplate" aria-label="Toggle between Tran Phuoc Dung Dang and Andrew Dang">
+          <span class="nameplate-mask">
+            <h1 class="sidebar-name" id="nameplate-text">Tran Phuoc Dung Dang</h1>
+          </span>
         </button>
-      </nav>
-
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false">Menu</button>
-    </div>
-
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume &#8599;</a>
-      <button type="button" class="mobile-theme-btn" id="mobile-theme-btn">Switch Theme</button>
-    </div>
-  </header>
-
-  <main class="container main-content">
-    <!-- HERO (Pure Typography) -->
-    <section class="hero reveal" aria-labelledby="hero-title">
-      <p class="eyebrow mono">ELECTRICAL ENGINEERING &rsquo;29 @ UNIVERSITY OF CINCINNATI</p>
-      <h1 id="hero-title">Tran Phuoc Dung Dang</h1>
-      <p class="hero-sub">
-        Designing <strong>hardware systems</strong>, <strong>embedded firmware</strong>, and <strong>real-time control &amp; sensing pipelines</strong> from bench prototype to deployment.
-      </p>
-      <div class="hero-actions">
-        <a href="assets/resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Resume PDF &#8599;</a>
-        <button type="button" class="btn btn-secondary" id="copy-email-btn" data-email="dangdn@mail.uc.edu">
-          Copy Email
-        </button>
-        <a href="https://linkedin.com/in/andrewdangucincinnati/" target="_blank" rel="noopener" class="btn btn-ghost mono">LinkedIn &#8599;</a>
-        <a href="https://github.com/dangtranphuocdung" target="_blank" rel="noopener" class="btn btn-ghost mono">GitHub &#8599;</a>
-      </div>
-    </section>
-
-    <!-- 4-COLUMN KPI STRIP -->
-    <section class="highlights reveal" aria-label="Key metrics">
-      <div class="kpi-grid">
-        <a href="#exp-ncku" class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-value">91.8%</span>
-            <span class="kpi-arrow mono">&#8595;</span>
-          </div>
-          <div class="kpi-label">Grasp Success</div>
-          <div class="kpi-sub mono">147 trials &middot; 2D ray-plane</div>
-        </a>
-
-        <a href="#exp-uc" class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-value">88.8 GB</span>
-            <span class="kpi-arrow mono">&#8595;</span>
-          </div>
-          <div class="kpi-label">Trace Pipeline</div>
-          <div class="kpi-sub mono">STM32 + ChipWhisperer</div>
-        </a>
-
-        <a href="#proj-mark1" class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-value">1st / 60+</span>
-            <span class="kpi-arrow mono">&#8595;</span>
-          </div>
-          <div class="kpi-label">Best Hardware Hack</div>
-          <div class="kpi-sub mono">MARK I &middot; 24h ESP32 IMU</div>
-        </a>
-
-        <a href="#proj-ecosort" class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-value">8 Servos</span>
-            <span class="kpi-arrow mono">&#8595;</span>
-          </div>
-          <div class="kpi-label">Live CV Sorting</div>
-          <div class="kpi-sub mono">RPi 5 + YOLOv11 enclosure</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- 01 // EXPERIENCE (16:9 Media Preview + Merged Metadata + Interactive Pipeline Tabs) -->
-    <section id="experience" class="section reveal" aria-labelledby="exp-heading">
-      <div class="section-head">
-        <div>
-          <span class="section-index mono">01 // EXPERIENCE</span>
-          <h2 id="exp-heading">Research &amp; Engineering Co-op</h2>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <!-- Experience 1: NCKU -->
-        <article class="exp-card" id="exp-ncku">
-          <div class="card-media-16x9" data-preview-slot="nckuPreview">
-            <div class="preview-fallback">
-              <svg class="preview-icon" viewBox="0 0 64 40" fill="none" aria-hidden="true">
-                <rect x="4" y="8" width="16" height="24" rx="3" class="svg-box" />
-                <path d="M20 20 H26" class="svg-line" />
-                <rect x="26" y="8" width="16" height="24" rx="3" class="svg-box-accent" />
-                <path d="M42 20 H48" class="svg-line" />
-                <rect x="48" y="8" width="12" height="24" rx="3" class="svg-box" />
-              </svg>
-              <span class="mono preview-badge">&#9654; 16:9 HARDWARE VIDEO</span>
-              <span class="mono preview-path">assets/ncku-preview.mp4</span>
-            </div>
-          </div>
-
-          <div class="card-content">
-            <div class="exp-meta mono">
-              <span class="accent-tag">NCKU MECHANOBIOSYSTEMS LAB &middot; TAINAN</span>
-              <span>AUG 2026 &ndash; PRESENT</span>
-            </div>
-            <h3>Robotics Research Co-op</h3>
-            <p class="exp-summary">
-              Brought up a 6-DOF labware automation arm, replacing RGB-D cameras with monocular 2D geometry, stabilizing wrist dynamics, and building web-controlled rack retrieval.
-            </p>
-
-            <div class="inline-diagram" data-inline-diagram="ncku">
-              <div class="inline-chain" role="tablist" aria-label="NCKU signal chain">
-                <button type="button" class="mini-node active" role="tab" aria-selected="true" data-node="cam">
-                  <span class="mono node-kicker">SENSOR</span>
-                  <strong>2D Webcam</strong>
-                </button>
-                <span class="flow-connector" aria-hidden="true"></span>
-                <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="vis">
-                  <span class="mono node-kicker">VISION</span>
-                  <strong>YOLO26-seg</strong>
-                </button>
-                <span class="flow-connector" aria-hidden="true"></span>
-                <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="can">
-                  <span class="mono node-kicker">CONTROL</span>
-                  <strong>6-DOF CAN</strong>
-                </button>
-              </div>
-              <div class="inline-spec mono" data-inline-spec aria-live="polite">
-                1280&times;720 fixed-focus capture &middot; live cv2.undistort rectification
-              </div>
-            </div>
-
-            <div class="card-foot">
-              <div class="mini-tags mono"><span>Pinocchio</span><span>YOLO26-seg</span><span>CAN</span></div>
-              <button type="button" class="case-btn mono" data-case="ncku">Case Study &#8594;</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Experience 2: UC Security Lab -->
-        <article class="exp-card" id="exp-uc">
-          <div class="card-media-16x9" data-preview-slot="ucPreview">
-            <div class="preview-fallback">
-              <svg class="preview-icon" viewBox="0 0 64 40" fill="none" aria-hidden="true">
-                <path d="M4 26 Q14 10 24 22 T44 18 T60 22" class="svg-wave" />
-                <rect x="6" y="6" width="52" height="28" rx="4" class="svg-box" opacity="0.5" />
-              </svg>
-              <span class="mono preview-badge">16:9 TESTBENCH PHOTO</span>
-              <span class="mono preview-path">assets/uc-preview.jpg</span>
-            </div>
-          </div>
-
-          <div class="card-content">
-            <div class="exp-meta mono">
-              <span class="accent-tag">UC DATA &amp; SYSTEM SECURITY LAB &middot; CINCINNATI</span>
-              <span>MAY &ndash; AUG 2026</span>
-            </div>
-            <h3>Undergraduate Researcher (Prot&eacute;g&eacute;)</h3>
-            <p class="exp-summary">
-              Built an STM32F303 and ChipWhisperer Husky side-channel testbed to capture deterministic power traces and evaluate physical leakage in ML-KEM-512 and masked AES.
-            </p>
-
-            <div class="inline-diagram" data-inline-diagram="uc">
-              <div class="inline-chain" role="tablist" aria-label="UC testbench signal chain">
-                <button type="button" class="mini-node active" role="tab" aria-selected="true" data-node="stm">
-                  <span class="mono node-kicker">TARGET</span>
-                  <strong>STM32F303</strong>
-                </button>
-                <span class="flow-connector" aria-hidden="true"></span>
-                <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="cw">
-                  <span class="mono node-kicker">CAPTURE</span>
-                  <strong>CW Husky</strong>
-                </button>
-                <span class="flow-connector" aria-hidden="true"></span>
-                <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="cpa">
-                  <span class="mono node-kicker">ANALYSIS</span>
-                  <strong>CPA / TVLA</strong>
-                </button>
-              </div>
-              <div class="inline-spec mono" data-inline-spec aria-live="polite">
-                UART seed wrappers &middot; deterministic AES &amp; ML-KEM-512 runs
-              </div>
-            </div>
-
-            <div class="card-foot">
-              <div class="mini-tags mono"><span>STM32</span><span>CW Husky</span><span>mmap</span></div>
-              <button type="button" class="case-btn mono" data-case="uc">Case Study &#8594;</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 02 // PROJECTS (Clean 2-Column Cards with 16:9 Hardware Previews) -->
-    <section id="projects" class="section reveal" aria-labelledby="proj-heading">
-      <div class="section-head">
-        <div>
-          <span class="section-index mono">02 // PROJECTS</span>
-          <h2 id="proj-heading">Hardware &amp; Hackathon Builds</h2>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <article class="proj-card" id="proj-mark1" data-case="mark1" tabindex="0" role="button" aria-label="Open MARK I KINETIC case study">
-          <div class="card-media-16x9" data-preview-slot="mark1Preview">
-            <div class="preview-fallback">
-              <span class="mono preview-badge">&#9654; 16:9 HARDWARE VIDEO</span>
-              <span class="mono preview-path">assets/mark1-preview.mp4</span>
-            </div>
-          </div>
-          <div class="card-content">
-            <div class="proj-top mono">
-              <span class="accent-tag">BEST HARDWARE HACK &middot; 1ST / 60+</span>
-              <span>MAR 2026</span>
-            </div>
-            <h3>MARK I: KINETIC &mdash; Wearable Gesture Controller</h3>
-            <p class="proj-summary">
-              24-hour ESP32 wearable pairing Kalman-filtered IMU cursor control and Hall-effect zoom with a Bi-LSTM achieving &gt;90% air-drawn gesture accuracy.
-            </p>
-            <div class="card-foot">
-              <div class="mini-tags mono"><span>ESP32</span><span>MPU6050</span><span>PyTorch</span></div>
-              <div class="proj-links mono">
-                <a href="https://devpost.com/software/mark-i-kinetic" target="_blank" rel="noopener" class="ext-link">Devpost &#8599;</a>
-                <a href="https://github.com/andrew-dang045/MARK-1-KINETIC" target="_blank" rel="noopener" class="ext-link">GitHub &#8599;</a>
-                <span class="open-link">Case Study &#8594;</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="proj-card" id="proj-ecosort" data-case="ecosort" tabindex="0" role="button" aria-label="Open ECOSORT case study">
-          <div class="card-media-16x9" data-preview-slot="ecosortPreview">
-            <div class="preview-fallback">
-              <span class="mono preview-badge">16:9 HARDWARE PHOTO</span>
-              <span class="mono preview-path">assets/ecosort-preview.jpg</span>
-            </div>
-          </div>
-          <div class="card-content">
-            <div class="proj-top mono">
-              <span class="accent-tag">MAKEUC 24H BUILD</span>
-              <span>NOV 2025</span>
-            </div>
-            <h3>ECOSORT &mdash; Automated Waste Sorting Enclosure</h3>
-            <p class="proj-summary">
-              Real-time 2-class YOLOv11 vision pipeline on Raspberry Pi 5 coupled to 8 PWM servos across 2 routing gates inside a custom sorting enclosure.
-            </p>
-            <div class="card-foot">
-              <div class="mini-tags mono"><span>RPi 5</span><span>YOLOv11</span><span>PWM Servos</span></div>
-              <div class="proj-links mono">
-                <a href="https://devpost.com/software/ecosort-1exsmy" target="_blank" rel="noopener" class="ext-link">Devpost &#8599;</a>
-                <a href="https://github.com/Rie109/Hackathon" target="_blank" rel="noopener" class="ext-link">GitHub &#8599;</a>
-                <span class="open-link">Case Study &#8594;</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 // ABOUT & STACK (3-Sentence Bio + Side-by-Side Education & Stack) -->
-    <section id="about" class="section reveal" aria-labelledby="about-heading">
-      <div class="section-head">
-        <div>
-          <span class="section-index mono">03 // ABOUT &amp; STACK</span>
-          <h2 id="about-heading">Background, Education &amp; Toolbox</h2>
-        </div>
-      </div>
-
-      <div class="bio-card">
-        <p>
-          I&rsquo;m an Electrical Engineering sophomore at the University of Cincinnati focused on building reliable electromechanical and embedded systems from the ground up. Across my robotics co-op at NCKU and side-channel security research at UC, I enjoy diagnosing low-level hardware bugs&mdash;whether calibrating actuator dynamics, debugging CAN and UART buses, or capturing deterministic microcontroller traces. Outside of lab research, I spend weekends prototyping 24-hour hardware builds with sensors, microcontrollers, and real-time computer vision.
+        <p class="sidebar-bio">
+          Electrical Engineering &rsquo;29 at UC &mdash; building hardware, embedded firmware, and control systems.
+        </p>
+        <p class="sidebar-status mono">
+          GPA 3.95 / 4.0 &middot; Dean&rsquo;s List &middot; Robotics Co-op @ NCKU
         </p>
       </div>
 
-      <div class="about-grid">
-        <div class="info-card">
-          <span class="mono card-kicker">EDUCATION &amp; HONORS</span>
-          <h3>University of Cincinnati</h3>
-          <p class="info-sub">B.S. Electrical Engineering &middot; Expected May 2029 &middot; <strong>GPA 3.95 / 4.00</strong></p>
-          <p class="info-course">Coursework: Network Analysis, Digital Design, Signals and Systems</p>
-          <div class="chip-row">
-            <span class="award-chip">Dean&rsquo;s List</span>
-            <span class="award-chip">UC International Outreach Scholarship</span>
-            <span class="award-chip">UC Global Scholarship</span>
-          </div>
+      <div class="sidebar-mid">
+        <nav class="spy-nav" aria-label="Section navigation">
+          <a href="#experience" class="spy-link active" data-spy="experience">
+            <span class="mono">01 //</span> Experience
+          </a>
+          <a href="#projects" class="spy-link" data-spy="projects">
+            <span class="mono">02 //</span> Projects
+          </a>
+          <a href="#about" class="spy-link" data-spy="about">
+            <span class="mono">03 //</span> Technical Stack
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-actions">
+          <a href="assets/resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Resume PDF &#8599;</a>
+          <button type="button" class="btn btn-secondary" id="copy-email-btn" data-email="dangdn@mail.uc.edu">
+            Copy Email
+          </button>
+          <a href="https://linkedin.com/in/andrewdangucincinnati/" target="_blank" rel="noopener" class="btn btn-ghost mono">LinkedIn &#8599;</a>
+          <a href="https://github.com/dangtranphuocdung" target="_blank" rel="noopener" class="btn btn-ghost mono">GitHub &#8599;</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 3D COMB-BOUND CENTER SPINE (Desktop >= 960px) -->
+    <div class="notebook-spine" aria-hidden="true">
+      <svg class="wireo-svg" width="48" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="chrome-arch" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#334155" />
+            <stop offset="22%" stop-color="#94A3B8" />
+            <stop offset="50%" stop-color="#FFFFFF" />
+            <stop offset="78%" stop-color="#CBD5E1" />
+            <stop offset="100%" stop-color="#334155" />
+          </linearGradient>
+          <radialGradient id="hole-recess" cx="50%" cy="38%" r="58%">
+            <stop offset="0%" stop-color="#05070B" />
+            <stop offset="70%" stop-color="#111827" />
+            <stop offset="100%" stop-color="#273142" />
+          </radialGradient>
+          <filter id="wire-shadow" x="-25%" y="-25%" width="150%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" />
+          </filter>
+          <pattern id="wireo-unit" width="48" height="56" patternUnits="userSpaceOnUse">
+            <!-- Thin bright paper-bevel highlight on bottom edge of 8px punched holes -->
+            <circle cx="6" cy="26.9" r="4.1" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
+            <circle cx="6" cy="36.9" r="4.1" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
+            <circle cx="42" cy="26.9" r="4.1" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
+            <circle cx="42" cy="36.9" r="4.1" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
+            <!-- 8px dark recessed circular punched holes -->
+            <circle cx="6" cy="26" r="4" fill="url(#hole-recess)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6" />
+            <circle cx="6" cy="36" r="4" fill="url(#hole-recess)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6" />
+            <circle cx="42" cy="26" r="4" fill="url(#hole-recess)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6" />
+            <circle cx="42" cy="36" r="4" fill="url(#hole-recess)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6" />
+            <!-- Blurred dark cast-shadow arcs offset 5px below each wire -->
+            <path d="M 6 31 Q 24 19 42 31" fill="none" stroke="rgba(0,0,0,0.32)" stroke-width="3.2" stroke-linecap="round" filter="url(#wire-shadow)" />
+            <path d="M 6 41 Q 24 29 42 41" fill="none" stroke="rgba(0,0,0,0.32)" stroke-width="3.2" stroke-linecap="round" filter="url(#wire-shadow)" />
+            <!-- High-arch 3D brushed-chrome twin-wire loops -->
+            <path d="M 6 26 Q 24 14 42 26" fill="none" stroke="url(#chrome-arch)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M 6 36 Q 24 24 42 36" fill="none" stroke="url(#chrome-arch)" stroke-width="3.2" stroke-linecap="round" />
+          </pattern>
+        </defs>
+        <rect width="48" height="100%" fill="url(#wireo-unit)" />
+      </svg>
+    </div>
+
+    <!-- RIGHT SCROLLABLE MAIN STAGE (64% Desktop) -->
+    <main class="lab-stage">
+      <!-- 01 // EXPERIENCE -->
+      <section id="experience" class="section" aria-labelledby="exp-heading">
+        <div class="section-head">
+          <span class="section-index mono">01 // EXPERIENCE</span>
+          <h2 id="exp-heading">Research &amp; Engineering Co-op</h2>
+        </div>
+
+        <div class="stage-stack">
+          <!-- Experience 1: NCKU -->
+          <article class="exp-card" id="exp-ncku">
+            <div class="card-media-16x9" data-preview-slot="nckuPreview">
+              <div class="preview-fallback">
+                <svg class="preview-icon" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                  <rect x="4" y="8" width="16" height="24" rx="3" class="svg-box" />
+                  <path d="M20 20 H26" class="svg-line" />
+                  <rect x="26" y="8" width="16" height="24" rx="3" class="svg-box-accent" />
+                  <path d="M42 20 H48" class="svg-line" />
+                  <rect x="48" y="8" width="12" height="24" rx="3" class="svg-box" />
+                </svg>
+                <span class="mono preview-badge">&#9654; 16:9 HARDWARE VIDEO</span>
+                <span class="mono preview-path">assets/ncku-preview.mp4</span>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="exp-meta mono">
+                <span class="accent-tag">NCKU MECHANOBIOSYSTEMS LAB &middot; TAINAN</span>
+                <span>AUG 2026 &ndash; PRESENT</span>
+              </div>
+              <h3>Robotics Research Co-op</h3>
+              <p class="exp-summary">
+                Built a monocular 6-DOF labware arm without depth sensors&mdash;calibrating 2D ray-plane geometry, fixing a 2.8&times; URDF mass bug, and tuning 500 Hz CAN rack retrieval.
+              </p>
+
+              <div class="inline-diagram" data-inline-diagram="ncku">
+                <div class="inline-chain" role="tablist" aria-label="NCKU signal chain">
+                  <button type="button" class="mini-node active" role="tab" aria-selected="true" data-node="cam">
+                    <span class="mono node-kicker">SENSOR</span>
+                    <strong>2D Webcam</strong>
+                  </button>
+                  <span class="flow-connector" aria-hidden="true"></span>
+                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="vis">
+                    <span class="mono node-kicker">VISION</span>
+                    <strong>YOLO26-seg</strong>
+                  </button>
+                  <span class="flow-connector" aria-hidden="true"></span>
+                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="can">
+                    <span class="mono node-kicker">CONTROL</span>
+                    <strong>6-DOF CAN</strong>
+                  </button>
+                </div>
+                <div class="inline-spec mono" data-inline-spec aria-live="polite">
+                  1280&times;720 fixed-focus capture &middot; live cv2.undistort rectification
+                </div>
+              </div>
+
+              <div class="card-foot">
+                <div class="mini-tags mono"><span>Pinocchio</span><span>YOLO26-seg</span><span>CAN</span></div>
+                <button type="button" class="case-btn mono" data-case="ncku">Case Study &#8594;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Experience 2: UC Security Lab -->
+          <article class="exp-card" id="exp-uc">
+            <div class="card-media-16x9" data-preview-slot="ucPreview">
+              <div class="preview-fallback">
+                <svg class="preview-icon" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                  <path d="M4 26 Q14 10 24 22 T44 18 T60 22" class="svg-wave" />
+                  <rect x="6" y="6" width="52" height="28" rx="4" class="svg-box" opacity="0.5" />
+                </svg>
+                <span class="mono preview-badge">16:9 TESTBENCH PHOTO</span>
+                <span class="mono preview-path">assets/uc-preview.jpg</span>
+              </div>
+            </div>
+
+            <div class="card-content">
+              <div class="exp-meta mono">
+                <span class="accent-tag">UC DATA &amp; SYSTEM SECURITY LAB &middot; CINCINNATI</span>
+                <span>MAY &ndash; AUG 2026</span>
+              </div>
+              <h3>Undergraduate Researcher (Prot&eacute;g&eacute;)</h3>
+              <p class="exp-summary">
+                Engineered an STM32F303 + ChipWhisperer Husky power-analysis bench using disk-mapped arrays to stream 88.8 GB of traces and break masked AES.
+              </p>
+
+              <div class="inline-diagram" data-inline-diagram="uc">
+                <div class="inline-chain" role="tablist" aria-label="UC testbench signal chain">
+                  <button type="button" class="mini-node active" role="tab" aria-selected="true" data-node="stm">
+                    <span class="mono node-kicker">TARGET</span>
+                    <strong>STM32F303</strong>
+                  </button>
+                  <span class="flow-connector" aria-hidden="true"></span>
+                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="cw">
+                    <span class="mono node-kicker">CAPTURE</span>
+                    <strong>CW Husky</strong>
+                  </button>
+                  <span class="flow-connector" aria-hidden="true"></span>
+                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="cpa">
+                    <span class="mono node-kicker">ANALYSIS</span>
+                    <strong>CPA / TVLA</strong>
+                  </button>
+                </div>
+                <div class="inline-spec mono" data-inline-spec aria-live="polite">
+                  UART seed wrappers &middot; deterministic AES &amp; ML-KEM-512 runs
+                </div>
+              </div>
+
+              <div class="card-foot">
+                <div class="mini-tags mono"><span>STM32</span><span>CW Husky</span><span>mmap</span></div>
+                <button type="button" class="case-btn mono" data-case="uc">Case Study &#8594;</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02 // PROJECTS -->
+      <section id="projects" class="section" aria-labelledby="proj-heading">
+        <div class="section-head">
+          <span class="section-index mono">02 // PROJECTS</span>
+          <h2 id="proj-heading">Hardware &amp; Hackathon Builds</h2>
+        </div>
+
+        <div class="stage-stack">
+          <article class="proj-card" id="proj-mark1" data-case="mark1" tabindex="0" role="button" aria-label="Open MARK I KINETIC case study">
+            <div class="card-media-16x9" data-preview-slot="mark1Preview">
+              <div class="preview-fallback">
+                <span class="mono preview-badge">&#9654; 16:9 HARDWARE VIDEO</span>
+                <span class="mono preview-path">assets/mark1-preview.mp4</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="proj-top mono">
+                <span class="accent-tag">BEST HARDWARE HACK &middot; 1ST / 60+</span>
+                <span>MAR 2026</span>
+              </div>
+              <h3>MARK I: KINETIC &mdash; Wearable Gesture Controller</h3>
+              <p class="proj-summary">
+                24-hour ESP32 wearable pairing Kalman-filtered IMU cursor control and Hall-effect zoom with a Bi-LSTM achieving &gt;90% air-drawn gesture accuracy.
+              </p>
+              <div class="card-foot">
+                <div class="mini-tags mono"><span>ESP32</span><span>MPU6050</span><span>PyTorch</span></div>
+                <div class="proj-links mono">
+                  <a href="https://devpost.com/software/mark-i-kinetic" target="_blank" rel="noopener" class="ext-link">Devpost &#8599;</a>
+                  <a href="https://github.com/andrew-dang045/MARK-1-KINETIC" target="_blank" rel="noopener" class="ext-link">GitHub &#8599;</a>
+                  <span class="open-link">Case Study &#8594;</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card" id="proj-ecosort" data-case="ecosort" tabindex="0" role="button" aria-label="Open ECOSORT case study">
+            <div class="card-media-16x9" data-preview-slot="ecosortPreview">
+              <div class="preview-fallback">
+                <span class="mono preview-badge">16:9 HARDWARE PHOTO</span>
+                <span class="mono preview-path">assets/ecosort-preview.jpg</span>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="proj-top mono">
+                <span class="accent-tag">MAKEUC 24H BUILD</span>
+                <span>NOV 2025</span>
+              </div>
+              <h3>ECOSORT &mdash; Automated Waste Sorting Enclosure</h3>
+              <p class="proj-summary">
+                Real-time 2-class YOLOv11 vision pipeline on Raspberry Pi 5 coupled to 8 PWM servos across 2 routing gates inside a custom enclosure.
+              </p>
+              <div class="card-foot">
+                <div class="mini-tags mono"><span>RPi 5</span><span>YOLOv11</span><span>PWM Servos</span></div>
+                <div class="proj-links mono">
+                  <a href="https://devpost.com/software/ecosort-1exsmy" target="_blank" rel="noopener" class="ext-link">Devpost &#8599;</a>
+                  <a href="https://github.com/Rie109/Hackathon" target="_blank" rel="noopener" class="ext-link">GitHub &#8599;</a>
+                  <span class="open-link">Case Study &#8594;</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 // ABOUT & STACK -->
+      <section id="about" class="section" aria-labelledby="about-heading">
+        <div class="section-head">
+          <span class="section-index mono">03 // TECHNICAL STACK</span>
+          <h2 id="about-heading">Hardware, Firmware &amp; Coursework</h2>
         </div>
 
         <div class="info-card">
-          <span class="mono card-kicker">TECHNICAL STACK</span>
-          <h3>Hardware, Firmware &amp; Systems</h3>
           <div class="stack-lines">
             <div><span class="mono stack-lbl">MCUs &amp; Bench</span> STM32, ESP32, RPi 5, ChipWhisperer Husky, CAN, UART, SPI, I2C</div>
             <div><span class="mono stack-lbl">Controls &amp; ML</span> Pinocchio, OpenCV, YOLO26-seg, PyTorch, ROS2, Gazebo</div>
             <div><span class="mono stack-lbl">Languages &amp; CAD</span> Python, C/C++, MATLAB, KiCad, Altium Designer, Fusion 360</div>
           </div>
+          <p class="info-course" style="margin-top: 12px;">Coursework: Network Analysis, Digital Design, Signals and Systems</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer reveal">
-      <div class="footer-card">
-        <div>
-          <span class="mono footer-tag">CONTACT</span>
-          <h2>Open to Electrical Engineering &amp; Hardware Co-ops</h2>
-        </div>
-        <div class="footer-links">
-          <a href="mailto:dangdn@mail.uc.edu" class="btn btn-primary">dangdn@mail.uc.edu</a>
-          <a href="https://linkedin.com/in/andrewdangucincinnati/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn &#8599;</a>
-          <a href="https://github.com/dangtranphuocdung" target="_blank" rel="noopener" class="btn btn-secondary">GitHub &#8599;</a>
-        </div>
-      </div>
-      <div class="footer-bottom mono">
-        <span>Tran Phuoc Dung Dang &middot; (513) 200-2866</span>
+      <footer class="stage-footer mono">
+        <span>Tran Phuoc Dung Dang &middot; dangdn@mail.uc.edu &middot; (513) 200-2866</span>
         <a href="#top">Back to top &#8593;</a>
-      </div>
-    </footer>
-  </main>
+      </footer>
+    </main>
+  </div>
 
-  <!-- CASE STUDY MODAL (Hidden by default until clicked) -->
+  <!-- CASE STUDY MODAL (Widened 1020px, hidden by default until clicked) -->
   <div class="modal-backdrop" id="case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -400,7 +366,6 @@
     </div>
   </div>
 
-  <button type="button" class="back-to-top mono" id="back-to-top" aria-label="Back to top" hidden>&#8593;</button>
   <div class="toast mono" id="toast" role="status" aria-live="polite" hidden>Copied</div>
 
   <script src="app.js"></script>

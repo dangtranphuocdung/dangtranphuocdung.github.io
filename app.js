@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  // Flip any entry to true after dropping the matching file into assets/
+  // Flip enabled to true after dropping the matching file into assets/
   const AVAILABLE_MEDIA = {
     nckuPreview: { enabled: false, type: "video", src: "assets/ncku-preview.mp4" },
     ucPreview: { enabled: false, type: "img", src: "assets/uc-preview.jpg", alt: "STM32F303 and ChipWhisperer Husky side-channel testbench" },
@@ -11,9 +11,9 @@
 
   const root = document.documentElement;
   const themeToggle = document.getElementById("theme-toggle");
-  const mobileThemeBtn = document.getElementById("mobile-theme-btn");
   const themeIcon = document.getElementById("theme-icon");
   const themeLabel = document.getElementById("theme-label");
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // 1. Light / Dark Theme
   function applyTheme(theme) {
@@ -28,11 +28,13 @@
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
 
-  const toggleTheme = () => applyTheme((root.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
-  if (themeToggle) themeToggle.addEventListener("click", toggleTheme);
-  if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      applyTheme((root.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark");
+    });
+  }
 
-  // Hydrate 16:9 card previews when real assets are enabled
+  // 2. Hydrate 16:9 card previews when real assets are enabled
   document.querySelectorAll("[data-preview-slot]").forEach((slotEl) => {
     const key = slotEl.getAttribute("data-preview-slot");
     const cfg = AVAILABLE_MEDIA[key];
@@ -45,51 +47,80 @@
     }
   });
 
-  // 2. Mobile Nav
-  const mobileBtn = document.getElementById("mobile-menu-btn");
-  const mobileNav = document.getElementById("mobile-nav");
-  if (mobileBtn && mobileNav) {
-    mobileBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = !mobileNav.classList.contains("is-open");
-      mobileNav.classList.toggle("is-open", isOpen);
-      mobileNav.hidden = !isOpen;
-      mobileBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-    mobileNav.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        mobileNav.classList.remove("is-open");
-        mobileNav.hidden = true;
-        mobileBtn.setAttribute("aria-expanded", "false");
-      });
+  // 3. IntersectionObserver Scroll-Spy for Sidebar Navigation
+  const spyLinks = Array.from(document.querySelectorAll(".spy-link"));
+  const spySections = spyLinks
+    .map((a) => document.getElementById(a.getAttribute("data-spy")))
+    .filter(Boolean);
+
+  function setActiveSpy(id) {
+    spyLinks.forEach((a) => {
+      const match = a.getAttribute("data-spy") === id;
+      a.classList.toggle("active", match);
+      a.setAttribute("aria-current", match ? "true" : "false");
     });
   }
 
-  // 3. Scroll Progress & Back to Top
-  const progressBar = document.getElementById("scroll-progress");
-  const backToTop = document.getElementById("back-to-top");
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window && spySections.length) {
+    const visibleRatios = new Map();
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        // Pick section with highest visibility, or fallback to bottom check
+        let bestId = null;
+        let bestRatio = 0;
+        spySections.forEach((sec) => {
+          const r = visibleRatios.get(sec.id) || 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            bestId = sec.id;
+          }
+        });
+        if (bestId) setActiveSpy(bestId);
+      },
+      { threshold: [0.15, 0.35, 0.6], rootMargin: "-12% 0px -35% 0px" }
+    );
+    spySections.forEach((sec) => spyObserver.observe(sec));
 
-  function onScroll() {
-    const doc = document.documentElement;
-    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-    if (progressBar) progressBar.style.width = `${Math.min(100, (window.scrollY / max) * 100).toFixed(1)}%`;
-    if (backToTop) backToTop.hidden = window.scrollY < 260;
-
-    let active = "";
-    const pos = window.scrollY + 130;
-    sections.forEach((s) => { if (s.offsetTop <= pos) active = `#${s.id}`; });
-    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === active));
+    window.addEventListener(
+      "scroll",
+      () => {
+        const doc = document.documentElement;
+        if (window.scrollY + window.innerHeight >= doc.scrollHeight - 24) {
+          setActiveSpy(spySections[spySections.length - 1].id);
+        } else if (window.scrollY < 40) {
+          setActiveSpy(spySections[0].id);
+        }
+      },
+      { passive: true }
+    );
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  if (backToTop) backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  // 4. Respect Reduced Motion (instant section visibility, zero heavy scroll animations)
-  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  spyLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const id = link.getAttribute("data-spy");
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      setActiveSpy(id);
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+  });
 
-  // 5. Copy Email + Toast
+  // Smooth scroll for KPI links
+  document.querySelectorAll('.kpi-card[href^="#"]').forEach((card) => {
+    card.addEventListener("click", (e) => {
+      const id = card.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+  });
+
+  // 4. Copy Email + Toast
   const copyBtn = document.getElementById("copy-email-btn");
   const toast = document.getElementById("toast");
   let toastTimer = null;
@@ -108,7 +139,7 @@
     });
   }
 
-  // 6. Inline Interactive Block Diagrams inside Experience Rows
+  // 5. Inline Interactive Pipeline Tabs inside Experience Cards
   const INLINE_SPECS = {
     ncku: {
       cam: "1280×720 fixed-focus capture · live cv2.undistort rectification",
@@ -156,7 +187,7 @@
     });
   });
 
-  // 7. Case Study Data & Modal (Always hidden on load)
+  // 6. Case Study Data & Modal (Hidden by default until clicked)
   const CASES = {
     ncku: {
       tag: "ROBOTICS CO-OP · NCKU",
@@ -414,4 +445,32 @@
   if (modalClose) modalClose.addEventListener("click", closeCase);
   if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeCase(); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCase(); });
+
+  // Natural Nameplate with Smooth Masked Slide-Roll (Tran Phuoc Dung Dang <-> Andrew Dang)
+  const nameplate = document.getElementById("hero-nameplate");
+  const nameplateText = document.getElementById("nameplate-text");
+  if (nameplate && nameplateText) {
+    let showingAndrew = false;
+    let rollTimer = null;
+    nameplate.addEventListener("click", () => {
+      showingAndrew = !showingAndrew;
+      const nextName = showingAndrew ? "Andrew Dang" : "Tran Phuoc Dung Dang";
+      if (reduceMotion) {
+        nameplateText.textContent = nextName;
+        return;
+      }
+      clearTimeout(rollTimer);
+      nameplateText.classList.add("is-leaving");
+      rollTimer = setTimeout(() => {
+        nameplateText.textContent = nextName;
+        nameplateText.classList.remove("is-leaving");
+        nameplateText.classList.add("is-entering");
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            nameplateText.classList.remove("is-entering");
+          });
+        });
+      }, 220);
+    });
+  }
 })();
