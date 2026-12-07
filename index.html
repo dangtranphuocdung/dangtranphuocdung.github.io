@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
   <div class="lab-layout" id="top">
@@ -163,8 +164,7 @@
               </div>
 
               <div class="card-foot">
-                <div class="mini-tags mono"><span>Pinocchio</span><span>YOLO26-seg</span><span>CAN</span></div>
-                <button type="button" class="case-btn mono" data-case="ncku">Case Study &#8594;</button>
+                <button type="button" class="case-btn mono" data-case="ncku" style="margin-left: auto;">Case Study →</button>
               </div>
             </div>
           </article>
@@ -215,8 +215,7 @@
               </div>
 
               <div class="card-foot">
-                <div class="mini-tags mono"><span>STM32</span><span>CW Husky</span><span>mmap</span></div>
-                <button type="button" class="case-btn mono" data-case="uc">Case Study &#8594;</button>
+                <button type="button" class="case-btn mono" data-case="uc" style="margin-left: auto;">Case Study →</button>
               </div>
             </div>
           </article>
@@ -234,8 +233,8 @@
           <article class="proj-card" id="proj-mark1" data-case="mark1" tabindex="0" role="button" aria-label="Open MARK I KINETIC case study">
             <div class="card-media-16x9" data-preview-slot="mark1Preview">
               <div class="preview-fallback">
-                <span class="mono preview-badge">&#9654; 16:9 HARDWARE VIDEO</span>
-                <span class="mono preview-path">assets/mark1-preview.mp4</span>
+                <span class="mono preview-badge">&#128247; 16:9 HARDWARE PHOTO</span>
+                <span class="mono preview-path">assets/mark1-preview.jpg</span>
               </div>
             </div>
             <div class="card-content">
@@ -311,58 +310,84 @@
     </main>
   </div>
 
-  <!-- CASE STUDY MODAL (Widened 1020px, hidden by default until clicked) -->
+  <!-- CASE STUDY MODAL (Near-Fullscreen 2-Column Workstation: 95vw / 1500px x 90vh) -->
   <div class="modal-backdrop" id="case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
-      <div class="modal-head">
-        <div>
-          <span class="mono accent-tag" id="modal-tag">CASE STUDY</span>
-          <h2 id="modal-title">Title</h2>
-          <p class="modal-sub" id="modal-sub"></p>
+      <!-- Left Visual Stage (55% width, 100% height) -->
+      <div class="modal-visual-pane">
+        <div class="modal-visual-bar" id="modal-visual-bar" hidden>
+          <div class="visual-toggle-group" role="tablist" aria-label="Visual stage mode">
+            <button type="button" class="wb-tab active" data-vmode="cad">&#129482; 3D Arm CAD</button>
+            <button type="button" class="wb-tab" data-vmode="gallery">&#128247; Media Gallery</button>
+          </div>
+          <span class="mono visual-hint" id="modal-visual-hint">Drag to orbit &middot; Scroll to zoom</span>
         </div>
-        <button type="button" class="modal-close mono" id="modal-close" aria-label="Close case study">&times; Esc</button>
-      </div>
-
-      <div class="modal-tabs" id="modal-tabs" role="tablist">
-        <button type="button" class="wb-tab active" data-mtab="media">Demo / Media</button>
-        <button type="button" class="wb-tab" data-mtab="diagram">System Diagram</button>
-        <button type="button" class="wb-tab" data-mtab="compare" id="modal-compare-tab">Before / After</button>
-      </div>
-
-      <div class="modal-stage">
-        <div class="modal-panel active" data-mpanel="media" id="modal-media-panel"></div>
-
-        <div class="modal-panel" data-mpanel="diagram" id="modal-diagram-panel" hidden>
-          <div class="block-chain" id="modal-block-chain"></div>
-          <div class="block-inspector" id="modal-block-detail"></div>
-        </div>
-
-        <div class="modal-panel" data-mpanel="compare" id="modal-compare-panel" hidden>
-          <div class="compare-side-grid">
-            <div class="compare-pane before-pane">
-              <span class="mono badge-warn">BASELINE // ROOT DEFECTS</span>
-              <h4>Vendor URDF + Pure Cartesian IK</h4>
-              <ul>
-                <li>URDF overestimated wrist mass by <strong>2.8&times;</strong> (<code>1.769 kg</code>), driving continuous upward drift during teaching.</li>
-                <li>Uncalibrated wrist gains triggered 13&ndash;15 Hz stick-slip chatter during slow slides.</li>
-                <li>Unseeded top-down IK flipped elbow branches and dragged dishes across shelf lips.</li>
-              </ul>
-            </div>
-            <div class="compare-pane after-pane">
-              <span class="mono badge-ok">AFTER FIX // VERIFIED</span>
-              <h4>CAD Inertia + Tuned PID + Hybrid Lift</h4>
-              <ul>
-                <li>Corrected wrist inertia (<code>0.626 kg</code> CAD) + hysteresis velocity lock eliminated upward drift.</li>
-                <li>Tuned joint PID loops to suppress chatter and stabilize slow horizontal rack extraction.</li>
-                <li>Joint-space approach + straight Cartesian <code>+X / +Z lift / -X</code> stopped branch flips &amp; tray hits.</li>
-              </ul>
+        <div class="modal-visual-stage" id="modal-media-panel"></div>
+        <div class="modal-gallery-footer" id="modal-gallery-footer">
+          <div class="modal-media-caption" id="modal-media-caption"></div>
+          <div class="modal-gallery-controls" id="modal-gallery-controls" hidden>
+            <div class="gallery-thumbs" id="modal-gallery-thumbs"></div>
+            <div class="gallery-nav">
+              <button type="button" class="wb-tab" id="gallery-prev-btn" aria-label="Previous media">&#8592; Prev</button>
+              <button type="button" class="wb-tab" id="gallery-next-btn" aria-label="Next media">Next &#8594;</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="modal-facts" id="modal-facts"></div>
-      <div class="modal-links mono" id="modal-links" hidden></div>
+      <!-- Right Technical Pane (45% width, 100% height, scrollable) -->
+      <div class="modal-tech-pane">
+        <div class="modal-head">
+          <div>
+            <span class="mono accent-tag" id="modal-tag">CASE STUDY</span>
+            <h2 id="modal-title">Title</h2>
+            <p class="modal-sub" id="modal-sub"></p>
+          </div>
+          <button type="button" class="modal-close mono" id="modal-close" aria-label="Close case study">&times; Esc</button>
+        </div>
+
+        <div class="modal-tabs" id="modal-tabs" role="tablist">
+          <button type="button" class="wb-tab active" data-mtab="overview">Overview</button>
+          <button type="button" class="wb-tab" data-mtab="diagram">System Diagram</button>
+          <button type="button" class="wb-tab" data-mtab="compare" id="modal-compare-tab">Before / After</button>
+        </div>
+
+        <div class="modal-stage">
+          <div class="modal-panel active" data-mpanel="overview" id="modal-overview-panel">
+            <div class="modal-facts" id="modal-facts"></div>
+          </div>
+
+          <div class="modal-panel" data-mpanel="diagram" id="modal-diagram-panel" hidden>
+            <div class="block-chain" id="modal-block-chain"></div>
+            <div class="block-inspector" id="modal-block-detail"></div>
+          </div>
+
+          <div class="modal-panel" data-mpanel="compare" id="modal-compare-panel" hidden>
+            <div class="compare-side-grid">
+              <div class="compare-pane before-pane">
+                <span class="mono badge-warn">BASELINE // ROOT DEFECTS</span>
+                <h4>Vendor URDF + Pure Cartesian IK</h4>
+                <ul>
+                  <li>URDF overestimated wrist mass by <strong>2.8&times;</strong> (<code>1.769 kg</code>), driving continuous upward drift during teaching.</li>
+                  <li>Uncalibrated wrist gains triggered 13&ndash;15 Hz stick-slip chatter during slow slides.</li>
+                  <li>Unseeded top-down IK flipped elbow branches and dragged dishes across shelf lips.</li>
+                </ul>
+              </div>
+              <div class="compare-pane after-pane">
+                <span class="mono badge-ok">AFTER FIX // VERIFIED</span>
+                <h4>CAD Inertia + Tuned PID + Hybrid Lift</h4>
+                <ul>
+                  <li>Corrected wrist inertia (<code>0.626 kg</code> CAD) + hysteresis velocity lock eliminated upward drift.</li>
+                  <li>Tuned joint PID loops to suppress chatter and stabilize slow horizontal rack extraction.</li>
+                  <li>Joint-space approach + straight Cartesian <code>+X / +Z lift / -X</code> stopped branch flips &amp; tray hits.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-links mono" id="modal-links" hidden></div>
+      </div>
     </div>
   </div>
 
