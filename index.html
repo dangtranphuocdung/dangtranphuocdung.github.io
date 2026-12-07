@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
@@ -116,8 +116,8 @@
 
         <div class="stage-stack">
           <!-- Experience 1: NCKU -->
-          <article class="exp-card" id="exp-ncku">
-            <div class="card-media-16x9" data-preview-slot="nckuPreview">
+          <article class="exp-card" id="exp-ncku" data-case="ncku">
+            <div class="card-media-16x9" data-preview-slot="nckuPreview" tabindex="0" role="button" aria-label="Open NCKU Robotics Co-op case study">
               <div class="preview-fallback">
                 <svg class="preview-icon" viewBox="0 0 64 40" fill="none" aria-hidden="true">
                   <rect x="4" y="8" width="16" height="24" rx="3" class="svg-box" />
@@ -141,37 +141,20 @@
                 Built a monocular 6-DOF labware arm without depth sensors&mdash;calibrating 2D ray-plane geometry, fixing a 2.8&times; URDF mass bug, and tuning 500 Hz CAN rack retrieval.
               </p>
 
-              <div class="inline-diagram" data-inline-diagram="ncku">
-                <div class="inline-chain" role="tablist" aria-label="NCKU signal chain">
-                  <button type="button" class="mini-node active" role="tab" aria-selected="true" data-node="cam">
-                    <span class="mono node-kicker">SENSOR</span>
-                    <strong>2D Webcam</strong>
-                  </button>
-                  <span class="flow-connector" aria-hidden="true"></span>
-                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="vis">
-                    <span class="mono node-kicker">VISION</span>
-                    <strong>YOLO26-seg</strong>
-                  </button>
-                  <span class="flow-connector" aria-hidden="true"></span>
-                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="can">
-                    <span class="mono node-kicker">CONTROL</span>
-                    <strong>6-DOF CAN</strong>
-                  </button>
-                </div>
-                <div class="inline-spec mono" data-inline-spec aria-live="polite">
-                  1280&times;720 fixed-focus capture &middot; live cv2.undistort rectification
-                </div>
-              </div>
-
               <div class="card-foot">
-                <button type="button" class="case-btn mono" data-case="ncku" style="margin-left: auto;">Case Study →</button>
+                <div class="metric-glow-row">
+                  <span class="metric-glow-pill">92% Success (150+ Trials)</span>
+                  <span class="metric-glow-pill">10&times; Cheaper 2D Vision</span>
+                  <span class="metric-glow-pill">4-Level Rack Automation</span>
+                </div>
+                <button type="button" class="case-btn mono">Case Study &#8594;</button>
               </div>
             </div>
           </article>
 
           <!-- Experience 2: UC Security Lab -->
-          <article class="exp-card" id="exp-uc">
-            <div class="card-media-16x9" data-preview-slot="ucPreview">
+          <article class="exp-card" id="exp-uc" data-case="uc">
+            <div class="card-media-16x9" data-preview-slot="ucPreview" tabindex="0" role="button" aria-label="Open UC Side-Channel Security case study">
               <div class="preview-fallback">
                 <svg class="preview-icon" viewBox="0 0 64 40" fill="none" aria-hidden="true">
                   <path d="M4 26 Q14 10 24 22 T44 18 T60 22" class="svg-wave" />
@@ -192,30 +175,13 @@
                 Engineered an STM32F303 + ChipWhisperer Husky power-analysis bench using disk-mapped arrays to stream 88.8 GB of traces and break masked AES.
               </p>
 
-              <div class="inline-diagram" data-inline-diagram="uc">
-                <div class="inline-chain" role="tablist" aria-label="UC testbench signal chain">
-                  <button type="button" class="mini-node active" role="tab" aria-selected="true" data-node="stm">
-                    <span class="mono node-kicker">TARGET</span>
-                    <strong>STM32F303</strong>
-                  </button>
-                  <span class="flow-connector" aria-hidden="true"></span>
-                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="cw">
-                    <span class="mono node-kicker">CAPTURE</span>
-                    <strong>CW Husky</strong>
-                  </button>
-                  <span class="flow-connector" aria-hidden="true"></span>
-                  <button type="button" class="mini-node" role="tab" aria-selected="false" data-node="cpa">
-                    <span class="mono node-kicker">ANALYSIS</span>
-                    <strong>CPA / TVLA</strong>
-                  </button>
-                </div>
-                <div class="inline-spec mono" data-inline-spec aria-live="polite">
-                  UART seed wrappers &middot; deterministic AES &amp; ML-KEM-512 runs
-                </div>
-              </div>
-
               <div class="card-foot">
-                <button type="button" class="case-btn mono" data-case="uc" style="margin-left: auto;">Case Study →</button>
+                <div class="metric-glow-row">
+                  <span class="metric-glow-pill">200,500 Power Traces</span>
+                  <span class="metric-glow-pill">88.8 GB Streamed</span>
+                  <span class="metric-glow-pill">16/16 AES Keys Broken</span>
+                </div>
+                <button type="button" class="case-btn mono">Case Study &#8594;</button>
               </div>
             </div>
           </article>
@@ -230,8 +196,8 @@
         </div>
 
         <div class="stage-stack">
-          <article class="proj-card" id="proj-mark1" data-case="mark1" tabindex="0" role="button" aria-label="Open MARK I KINETIC case study">
-            <div class="card-media-16x9" data-preview-slot="mark1Preview">
+          <article class="proj-card" id="proj-mark1" data-case="mark1">
+            <div class="card-media-16x9" data-preview-slot="mark1Preview" tabindex="0" role="button" aria-label="Open MARK I KINETIC case study">
               <div class="preview-fallback">
                 <span class="mono preview-badge">&#128247; 16:9 HARDWARE PHOTO</span>
                 <span class="mono preview-path">assets/mark1-preview.jpg</span>
@@ -247,7 +213,10 @@
                 24-hour ESP32 wearable pairing Kalman-filtered IMU cursor control and Hall-effect zoom with a Bi-LSTM achieving &gt;90% air-drawn gesture accuracy.
               </p>
               <div class="card-foot">
-                <div class="mini-tags mono"><span>ESP32</span><span>MPU6050</span><span>PyTorch</span></div>
+                <div class="metric-glow-row">
+                  <span class="metric-glow-pill">1st / 60+ Best Hardware</span>
+                  <span class="metric-glow-pill">&gt;90% Gesture Accuracy</span>
+                </div>
                 <div class="proj-links mono">
                   <a href="https://devpost.com/software/mark-i-kinetic" target="_blank" rel="noopener" class="ext-link">Devpost &#8599;</a>
                   <a href="https://github.com/andrew-dang045/MARK-1-KINETIC" target="_blank" rel="noopener" class="ext-link">GitHub &#8599;</a>
@@ -257,8 +226,8 @@
             </div>
           </article>
 
-          <article class="proj-card" id="proj-ecosort" data-case="ecosort" tabindex="0" role="button" aria-label="Open ECOSORT case study">
-            <div class="card-media-16x9" data-preview-slot="ecosortPreview">
+          <article class="proj-card" id="proj-ecosort" data-case="ecosort">
+            <div class="card-media-16x9" data-preview-slot="ecosortPreview" tabindex="0" role="button" aria-label="Open ECOSORT case study">
               <div class="preview-fallback">
                 <span class="mono preview-badge">16:9 HARDWARE PHOTO</span>
                 <span class="mono preview-path">assets/ecosort-preview.jpg</span>
@@ -274,7 +243,11 @@
                 Real-time 2-class YOLOv11 vision pipeline on Raspberry Pi 5 coupled to 8 PWM servos across 2 routing gates inside a custom enclosure.
               </p>
               <div class="card-foot">
-                <div class="mini-tags mono"><span>RPi 5</span><span>YOLOv11</span><span>PWM Servos</span></div>
+                <div class="metric-glow-row">
+                  <span class="metric-glow-pill">8 PWM Servos</span>
+                  <span class="metric-glow-pill">2 Gates</span>
+                  <span class="metric-glow-pill">Live YOLOv11 on Pi 5</span>
+                </div>
                 <div class="proj-links mono">
                   <a href="https://devpost.com/software/ecosort-1exsmy" target="_blank" rel="noopener" class="ext-link">Devpost &#8599;</a>
                   <a href="https://github.com/Rie109/Hackathon" target="_blank" rel="noopener" class="ext-link">GitHub &#8599;</a>
@@ -304,7 +277,7 @@
       </section>
 
       <footer class="stage-footer mono">
-        <span>Tran Phuoc Dung Dang &middot; dangdn@mail.uc.edu &middot; (513) 200-2866</span>
+        <span>Tran Phuoc Dung Dang &middot; dangdn@mail.uc.edu</span>
         <a href="#top">Back to top &#8593;</a>
       </footer>
     </main>
@@ -354,7 +327,7 @@
 
         <div class="modal-stage">
           <div class="modal-panel active" data-mpanel="overview" id="modal-overview-panel">
-            <div class="modal-facts" id="modal-facts"></div>
+            <div class="modal-story" id="modal-story"></div>
           </div>
 
           <div class="modal-panel" data-mpanel="diagram" id="modal-diagram-panel" hidden>
@@ -393,6 +366,6 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite" hidden>Copied</div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

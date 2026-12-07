@@ -81,7 +81,7 @@
           enabled: true,
           type: "img",
           src: "assets/ecosort-back.jpg",
-          alt: "MARK I KINETIC team at RevolutionUC"
+          alt: "ECOSORT rear wiring and 8 PWM servo setup"
         }
       ]
     }
@@ -287,10 +287,10 @@
         { k: "kin", tag: "CONTROLS", name: "Pinocchio FK/IK", sub: "500 Hz Loop", meta: "2.8x URDF Wrist-Mass Error Fixed", body: "Corrected CAD wrist inertia with hysteresis velocity lock plus hybrid joint/Cartesian lift paths." },
         { k: "can", tag: "ACTUATION", name: "CAN Bus + Web UI", sub: "921.6 kbps", meta: "7 Damiao Actuators + E-Stop", body: "Rebuilt faulted CAN joint, tuned PID gains for slow slides, and built an async Tornado control station." }
       ],
-      facts: [
-        { label: "PROBLEM", text: "RGB-D cost/complexity, 2.8x URDF wrist drift during teaching, and top-down IK branch flips." },
-        { label: "BUILT", text: "2D ray-plane localization, CAD-calibrated gravity comp, PID tuning, and AprilTag hybrid lift paths." },
-        { label: "OUTCOME", text: "91.8% pick-and-place success (100% center/left) and 98.0% recall across 147 logged trials." }
+      story: [
+        "Instead of mounting an expensive RGB-D depth sensor on a budget 6-DOF arm, I built the perception stack around a fixed-focus 2D webcam and ray-plane geometry&mdash;cutting sensor cost by roughly <strong>10&times;</strong>.",
+        "At full reach, the low-cost actuators suffered from wrist drift and uncompensated gravity. Auditing the vendor&rsquo;s URDF against CAD exposed a <strong>2.8&times; wrist mass error</strong>, which I fixed alongside PID tuning and a hybrid vertical lift step.",
+        "The arm now hits <strong>91.8% accuracy across 147 Falcon tube trials</strong>, with end-to-end multi-tier Petri dish removal working and undergoing further grasp-variation testing."
       ]
     },
     uc: {
@@ -304,10 +304,9 @@
         { k: "mmap", tag: "PIPELINE", name: "NumPy mmap", sub: "88.8 GB", meta: "Out-of-Core Streaming", body: "Eliminated host RAM overflow by streaming compressed .npz archives via read-only memory mapping." },
         { k: "cpa", tag: "VERIFY", name: "CPA & TVLA", sub: "16/16 Keys", meta: "|t| < 4.5 Verified", body: "Recovered all 16 AES-128 key bytes over 50k traces and localized ML-KEM-512 leakage regions." }
       ],
-      facts: [
-        { label: "PROBLEM", text: "3.0M-cycle post-quantum captures and 88.8 GB trace archives exceeded host memory limits." },
-        { label: "BUILT", text: "STM32F303 UART seed wrappers, 1x sync Husky acquisition, and read-only NumPy mmap analysis." },
-        { label: "OUTCOME", text: "16/16 AES key bytes recovered via CPA (50k traces) and masking verified via TVLA (|t| < 4.5)." }
+      story: [
+        "Profiling post-quantum <strong>ML-KEM-512</strong> on an STM32F303 required capturing up to <strong>3 million clock cycles</strong> per run, generating <strong>88.8 GB</strong> of power traces that quickly overwhelmed standard workstation RAM.",
+        "To keep capture and analysis deterministic, I wrote UART PRNG seed wrappers on the target and built an out-of-core, disk-mapped (<code>memmap</code>) pipeline&mdash;recovering <strong>16/16 AES-128 key bytes</strong> within 50k traces via CPA and validating masked crypto via TVLA (<strong>|t| &lt; 4.5</strong>)."
       ]
     },
     mark1: {
@@ -324,10 +323,10 @@
         { k: "esp", tag: "FIRMWARE", name: "ESP32 Dual-Loop", sub: "Real-Time", meta: "Concurrent Cursor + Swipe", body: "Executed HID mouse emulation and gesture windowing simultaneously on ESP32." },
         { k: "lstm", tag: "MODEL", name: "Bi-LSTM", sub: ">90% Acc", meta: "~100 3D Trajectories", body: "Classified 4 air-drawn alphabet characters at >90% accuracy." }
       ],
-      facts: [
-        { label: "PROBLEM", text: "Raw IMU cursor drift and single-loop blocking broke simultaneous pointer & gesture control." },
-        { label: "BUILT", text: "Dual-loop ESP32 firmware with Kalman/EMA filtering, Hall-effect zoom, and Bi-LSTM classifier." },
-        { label: "OUTCOME", text: "Won Best Hardware Hack out of 60+ teams with >90% character recognition accuracy." }
+      story: [
+        "Inspired by Iron Man&rsquo;s spatial interfaces to free speakers from basic clickers, we ergonomically placed three physical buttons on a glove for mouse clicks, magnetic Hall-effect zoom, and air-drawn gestures without feeling cramped.",
+        "Two hours before the hackathon deadline, after the makerspace had closed, a critical GPIO solder joint broke. We borrowed a portable iron from a neighboring team for a quick patch while rerouting the pin logic in firmware to protect the board.",
+        "The build won <strong>1st Place Best Hardware Hack (60+ teams)</strong> with <strong>&gt;90% character accuracy</strong>."
       ]
     },
     ecosort: {
@@ -343,10 +342,9 @@
         { k: "cam", tag: "VISION", name: "Arducam + YOLOv11", sub: "2-Class", meta: "Landfill vs. Recyclable", body: "Real-time edge classification running directly on Raspberry Pi 5." },
         { k: "gpio", tag: "ACTUATION", name: "8 PWM Servos", sub: "2 Gates", meta: "Python GPIO + Breadboard", body: "Wired 8 PWM servo channels across 2 mechanical routing gates inside a custom enclosure." }
       ],
-      facts: [
-        { label: "PROBLEM", text: "Coupling live edge object detection to physical multi-gate routing within 24 hours." },
-        { label: "BUILT", text: "YOLOv11 + Arducam pipeline on Raspberry Pi 5 wired to 8 PWM servos across 2 gates." },
-        { label: "OUTCOME", text: "Working end-to-end physical sorting enclosure demonstrating live CV-driven actuation." }
+      story: [
+        "At MakeUC, we built an autonomous waste-sorting enclosure in 24 hours by pairing live <strong>YOLOv11</strong> inference on a Raspberry Pi 5 with <strong>8 PWM servos</strong> across two mechanical gates.",
+        "Integrating live edge vision directly with physical hardware exposed the timing gap between fast software inference and micro-servo response speeds under load&mdash;validating our end-to-end edge-AI pipeline while informing V2 upgrades to higher-torque servos and dedicated power rails."
       ]
     }
   };
@@ -368,7 +366,7 @@
   const galleryNextBtn = document.getElementById("gallery-next-btn");
   const modalChain = document.getElementById("modal-block-chain");
   const modalDetail = document.getElementById("modal-block-detail");
-  const modalFacts = document.getElementById("modal-facts");
+  const modalStory = document.getElementById("modal-story");
   const modalLinks = document.getElementById("modal-links");
   const modalTabs = document.querySelectorAll("#modal-tabs .wb-tab");
   const modalPanels = document.querySelectorAll(".modal-panel");
@@ -426,7 +424,7 @@
         <model-viewer
           src="${mediaCfg.cad.src}"
           alt="${CASES[activeKey].title} 3D CAD"
-          orientation="0deg 0deg 0deg"
+          orientation="0deg -90deg 0deg"
           camera-orbit="35deg 72deg 110%"
           camera-controls
           touch-action="pan-y"
@@ -542,13 +540,14 @@
     });
     renderDiagramDetail(c.diagram[0]);
 
-    modalFacts.innerHTML = "";
-    c.facts.forEach((f) => {
-      const box = document.createElement("div");
-      box.className = "fact-box";
-      box.innerHTML = `<span class="mono">${f.label}</span><p>${f.text}</p>`;
-      modalFacts.appendChild(box);
-    });
+    if (modalStory) {
+      modalStory.innerHTML = "";
+      (c.story || []).forEach((html) => {
+        const p = document.createElement("p");
+        p.innerHTML = html;
+        modalStory.appendChild(p);
+      });
+    }
 
     if (modalLinks) {
       modalLinks.innerHTML = "";
@@ -592,19 +591,24 @@
     }, 200);
   }
 
-  document.querySelectorAll("[data-case]").forEach((trigger) => {
-    trigger.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      e.stopPropagation();
-      openCase(trigger.getAttribute("data-case"));
+  document
+    .querySelectorAll("article[data-case] .card-media-16x9, article[data-case] .case-btn, article[data-case] .open-link")
+    .forEach((trigger) => {
+      const openParentCase = () => {
+        const card = trigger.closest("article[data-case]");
+        if (card) openCase(card.getAttribute("data-case"));
+      };
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openParentCase();
+      });
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openParentCase();
+        }
+      });
     });
-    trigger.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openCase(trigger.getAttribute("data-case"));
-      }
-    });
-  });
 
   if (modalClose) modalClose.addEventListener("click", closeCase);
   if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeCase(); });
