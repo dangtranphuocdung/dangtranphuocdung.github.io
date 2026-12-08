@@ -343,7 +343,7 @@
         { k: "gpio", tag: "ACTUATION", name: "8 PWM Servos", sub: "2 Gates", meta: "Python GPIO + Breadboard", body: "Owned Raspberry Pi 5 hardware integration, wiring, and 8-channel PWM servo actuation across two physical sorting gates." }
       ],
       story: [
-        "At MakeUC, we built an autonomous waste-sorting enclosure in 24 hours; I owned the <strong>Raspberry Pi 5 hardware integration, breadboard wiring, and 8-channel PWM servo actuation</strong> across two physical sorting gates, while teammates built the live <strong>YOLOv11</strong> vision model.",
+        "At MakeUC, we built an autonomous waste-sorting enclosure in 24 hours; I owned the <strong>Raspberry Pi 5 hardware integration, wiring, and 8-channel PWM servo actuation</strong> across two physical sorting gates, interfacing directly with a live <strong>YOLOv11</strong> vision model.",
         "Integrating live edge vision directly with physical hardware exposed the timing gap between fast software inference and micro-servo response speeds under load&mdash;validating our end-to-end edge-AI pipeline while informing V2 upgrades to higher-torque servos and dedicated power rails."
       ]
     }
@@ -357,7 +357,7 @@
   const modalCompareTab = document.getElementById("modal-compare-tab");
   const modalVisualBar = document.getElementById("modal-visual-bar");
   const modalVisualHint = document.getElementById("modal-visual-hint");
-  const modalVisualBtns = document.querySelectorAll("#modal-visual-bar [data-vmode]");
+  const modalVisualBtns = document.qurySelectorAll("#modal-visual-bar [data-vmode]");
   const modalMedia = document.getElementById("modal-media-panel");
   const modalCaption = document.getElementById("modal-media-caption");
   const modalGalleryControls = document.getElementById("modal-gallery-controls");
@@ -377,7 +377,7 @@
       const match = p.getAttribute("data-mpanel") === name;
       p.classList.toggle("active", match);
       p.hidden = !match;
-    });
+    });e
   }
 
   modalTabs.forEach((t) => t.addEventListener("click", () => setModalTab(t.getAttribute("data-mtab"))));
