@@ -357,7 +357,7 @@
   const modalCompareTab = document.getElementById("modal-compare-tab");
   const modalVisualBar = document.getElementById("modal-visual-bar");
   const modalVisualHint = document.getElementById("modal-visual-hint");
-  const modalVisualBtns = document.qurySelectorAll("#modal-visual-bar [data-vmode]");
+  const modalVisualBtns = document.querySelectorAll("#modal-visual-bar [data-vmode]");
   const modalMedia = document.getElementById("modal-media-panel");
   const modalCaption = document.getElementById("modal-media-caption");
   const modalGalleryControls = document.getElementById("modal-gallery-controls");
@@ -377,7 +377,7 @@
       const match = p.getAttribute("data-mpanel") === name;
       p.classList.toggle("active", match);
       p.hidden = !match;
-    });e
+    });
   }
 
   modalTabs.forEach((t) => t.addEventListener("click", () => setModalTab(t.getAttribute("data-mtab"))));
