@@ -310,7 +310,7 @@
       ]
     },
     mark1: {
-      tag: "BEST HARDWARE HACK (1ST / 60+) · REVOLUTIONUC",
+      tag: "REVOLUTIONUC · 1ST / 60+ · SYSTEM DESIGN & FIRMWARE",
       title: "MARK I: KINETIC — Wearable 3D Gesture Controller",
       sub: "24-Hour Hackathon Build · Mar 2026",
       hasCompare: false,
@@ -319,18 +319,18 @@
         { label: "GitHub Repository ↗", url: "https://github.com/andrew-dang045/MARK-1-KINETIC" }
       ],
       diagram: [
-        { k: "imu", tag: "SENSOR", name: "MPU6050 + Hall", sub: "6-Axis + Mag", meta: "Kalman / EMA Drift Filter", body: "Fused 6-axis IMU orientation with a Linear Hall Effect sensor for drift-free cursor & in-air zoom." },
-        { k: "esp", tag: "FIRMWARE", name: "ESP32 Dual-Loop", sub: "Real-Time", meta: "Concurrent Cursor + Swipe", body: "Executed HID mouse emulation and gesture windowing simultaneously on ESP32." },
-        { k: "lstm", tag: "MODEL", name: "Bi-LSTM", sub: ">90% Acc", meta: "~100 3D Trajectories", body: "Classified 4 air-drawn alphabet characters at >90% accuracy." }
+        { k: "imu", tag: "SENSOR", name: "MPU6050 + Hall", sub: "6-Axis + Mag", meta: "Kalman / EMA Drift Filter", body: "Led sensor architecture fusing a 6-axis IMU with a Linear Hall Effect sensor for drift-free cursor & in-air zoom." },
+        { k: "esp", tag: "FIRMWARE", name: "ESP32 Dual-Loop", sub: "Real-Time", meta: "Concurrent Cursor + Swipe", body: "Built dual-loop ESP32 firmware running HID mouse emulation and motion telemetry streaming to our team's model." },
+        { k: "lstm", tag: "TEAM ML", name: "Bi-LSTM", sub: ">90% Acc", meta: "~100 3D Trajectories", body: "Team-trained sequence classifier consuming live ESP32 motion streams to recognize 4 air-drawn characters at >90% accuracy." }
       ],
       story: [
-        "Inspired by Iron Man&rsquo;s spatial interfaces to free speakers from basic clickers, we ergonomically placed three physical buttons on a glove for mouse clicks, magnetic Hall-effect zoom, and air-drawn gestures without feeling cramped.",
+        "Inspired by Iron Man&rsquo;s spatial interfaces to free speakers from basic clickers, I led the wearable hardware design and ESP32 firmware&mdash;pairing a 6-axis IMU and Linear Hall-effect sensor with an ergonomic 3-button glove layout that streams real-time motion data to our team&rsquo;s Bi-LSTM gesture model.",
         "Two hours before the hackathon deadline, after the makerspace had closed, a critical GPIO solder joint broke. We borrowed a portable iron from a neighboring team for a quick patch while rerouting the pin logic in firmware to protect the board.",
         "The build won <strong>1st Place Best Hardware Hack (60+ teams)</strong> with <strong>&gt;90% character accuracy</strong>."
       ]
     },
     ecosort: {
-      tag: "24H MECHATRONICS · MAKEUC",
+      tag: "MAKEUC · 24H BUILD · EMBEDDED & ACTUATION INTEGRATION",
       title: "ECOSORT — Automated Waste Sorting Enclosure",
       sub: "24-Hour Hackathon Build · Nov 2025",
       hasCompare: false,
@@ -339,11 +339,11 @@
         { label: "GitHub Repository ↗", url: "https://github.com/Rie109/Hackathon" }
       ],
       diagram: [
-        { k: "cam", tag: "VISION", name: "Arducam + YOLOv11", sub: "2-Class", meta: "Landfill vs. Recyclable", body: "Real-time edge classification running directly on Raspberry Pi 5." },
-        { k: "gpio", tag: "ACTUATION", name: "8 PWM Servos", sub: "2 Gates", meta: "Python GPIO + Breadboard", body: "Wired 8 PWM servo channels across 2 mechanical routing gates inside a custom enclosure." }
+        { k: "cam", tag: "TEAM ML", name: "Arducam + YOLOv11", sub: "2-Class", meta: "Landfill vs. Recyclable", body: "Teammates built the real-time edge YOLOv11 classification model running on Raspberry Pi 5." },
+        { k: "gpio", tag: "ACTUATION", name: "8 PWM Servos", sub: "2 Gates", meta: "Python GPIO + Breadboard", body: "Owned Raspberry Pi 5 hardware integration, wiring, and 8-channel PWM servo actuation across two physical sorting gates." }
       ],
       story: [
-        "At MakeUC, we built an autonomous waste-sorting enclosure in 24 hours by pairing live <strong>YOLOv11</strong> inference on a Raspberry Pi 5 with <strong>8 PWM servos</strong> across two mechanical gates.",
+        "At MakeUC, we built an autonomous waste-sorting enclosure in 24 hours; I owned the <strong>Raspberry Pi 5 hardware integration, breadboard wiring, and 8-channel PWM servo actuation</strong> across two physical sorting gates, while teammates built the live <strong>YOLOv11</strong> vision model.",
         "Integrating live edge vision directly with physical hardware exposed the timing gap between fast software inference and micro-servo response speeds under load&mdash;validating our end-to-end edge-AI pipeline while informing V2 upgrades to higher-torque servos and dedicated power rails."
       ]
     }
