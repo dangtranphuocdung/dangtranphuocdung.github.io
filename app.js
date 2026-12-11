@@ -12,26 +12,24 @@
       },
       items: [
         {
-          enabled: false,
-          type: "video",
-          src: "assets/ncku-preview.mp4",
-          label: "Demo Video",
-          badge: "VIDEO DEMO SLOT",
-          caption: "6-DOF arm picking Falcon tubes via 2D ray-plane localization & 4-tier rack extraction."
-        }
-      ]
-    },
-    uc: {
-      cardSlot: "ucPreview",
-      items: [
-        {
-          enabled: false,
+          enabled: true,
           type: "img",
-          src: "assets/uc-preview.jpg",
-          label: "Testbench",
-          badge: "TESTBENCH PHOTO SLOT",
-          alt: "STM32F303 and ChipWhisperer Husky side-channel testbench",
-          caption: "STM32F303 target board wired to ChipWhisperer Husky for synchronous 1x power trace capture."
+          src: "assets/ncku-workplace.jpg",
+          fit: "cover",
+          label: "Workspace",
+          alt: "NCKU 6-DOF robot arm workstation and multi-tier lab racks",
+        },
+        {
+          enabled: true,
+          type: "video",
+          src: "assets/ncku/ncku-falcontube.mp4",
+          label: "Falcon Tube Pick",
+        },
+        {
+          enabled: true,
+          type: "video",
+          src: "assets/ncku/ncku-petridish.mp4",
+          label: "Petri Dish Rack",
         }
       ]
     },
