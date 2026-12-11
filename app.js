@@ -30,6 +30,34 @@
           type: "video",
           src: "assets/ncku/ncku-petridish.mp4",
           label: "Petri Dish Rack",
+        },
+        {
+          enabled: true,
+          type: "img",
+          src: "assets/ncku/lab_team.jpg",
+          fit: "cover",
+          label: "Lab Team",
+          alt: "NCKU Mechanobiosystems Lab team",
+        }
+      ]
+    },
+    uc: {
+      cardSlot: "ucPreview",
+      items: [
+        {
+          enabled: true,
+          type: "img",
+          src: "assets/uc/uc_setupboard.jpg",
+          fit: "cover",
+          label: "Setup Board",
+          alt: "UC side-channel security lab measurement setup board",
+        },
+        {
+          enabled: true,
+          type: "img",
+          src: "assets/uc/uc_marked_trace_mlkem.png",
+          label: "ML-KEM Trace",
+          alt: "Marked power trace of ML-KEM execution",
         }
       ]
     },
